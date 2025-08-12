@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowState Automation - ROI Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #667eea;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .calculator-section {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .calculator-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .calculator-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+        
+        .calculator-form {
+            display: grid;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 1rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .results {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+        
+        .result-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-btn {
+            background: #28a745;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        
+        .cta-btn:hover {
+            background: #218838;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+        
+        .stat-text {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .calculator-section {
+                margin: 1rem 0;
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">FlowState Automation</div>
+                <nav>
+                    <ul>
+                        <li><a href="#calculator">ROI Calculator</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Eliminate 20+ Hours of Manual Work Weekly</h1>
+            <p>Calculate exactly how much automation could save your accounting firm</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <div class="stat-text">Hours Automated Weekly</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">$2.3M+</span>
+                    <div class="stat-text">Annual Savings Generated</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <div class="stat-text">Client Satisfaction Rate</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <div class="stat-text">Global Support from Nigeria</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="container">
+        <div class="calculator-section">
+            <h2 class="calculator-title">Automation ROI Calculator</h2>
+            <p class="calculator-subtitle">Discover exactly how much time and money automation could save your firm</p>
+            
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label for="employees">How many employees handle manual data entry?</label>
+                    <input type="number" id="employees" min="1" max="100" value="3" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hours">Average hours per week each employee spends on manual tasks:</label>
+                    <select id="hours" required>
+                        <option value="5">5 hours</option>
+                        <option value="10" selected>10 hours</option>
+                        <option value="15">15 hours</option>
+                        <option value="20">20 hours</option>
+                        <option value="25">25 hours</option>
+                        <option value="30">30+ hours</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hourlyRate">Average hourly wage (including benefits):</label>
+                    <select id="hourlyRate" required>
+                        <option value="15">$15/hour</option>
+                        <option value="20">$20/hour</option>
+                        <option value="25" selected>$25/hour</option>
+                        <option value="30">$30/hour</option>
+                        <option value="40">$40/hour</option>
+                        <option value="50">$50+/hour</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="automationLevel">What percentage of manual work can be automated?</label>
+                    <select id="automationLevel" required>
+                        <option value="60">60% (Conservative)</option>
+                        <option value="75" selected>75% (Typical)</option>
+                        <option value="85">85% (Aggressive)</option>
+                        <option value="95">95% (Complete Transformation)</option>
+                    </select>
+                </div>
+                
+                <button class="calculate-btn" onclick="calculateROI()">Calculate Your Savings</button>
+            </div>
+            
+            <div id="results" class="results">
+                <div class="result-item">
+                    <span id="weeklySavings" class="result-value">$0</span>
+                    <div class="result-label">Weekly Labor Cost Savings</div>
+                </div>
+                <div class="result-item">
+                    <span id="monthlySavings" class="result-value">$0</span>
+                    <div class="result-label">Monthly Labor Cost Savings</div>
+                </div>
+                <div class="result-item">
+                    <span id="annualSavings" class="result-value">$0</span>
+                    <div class="result-label">Annual Labor Cost Savings</div>
+                </div>
+                <div class="result-item">
+                    <span id="hoursSaved" class="result-value">0</span>
+                    <div class="result-label">Hours Freed Up Weekly</div>
+                </div>
+                <div class="result-item">
+                    <span id="roi" class="result-value">0%</span>
+                    <div class="result-label">ROI on $3,500 Automation Investment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Transform Your Firm?</h2>
+            <p class="cta-description">
+                Book a free 30-minute automation audit to discover exactly which processes 
+                we can automate for maximum impact on your business.
+            </p>
+            <a href="mailto:hello@flowstateautomation.com?subject=Free%20Automation%20Audit%20Request" class="cta-btn">
+                Book Free Automation Audit
+            </a>
+            <p style="margin-top: 1rem; color: #666;">
+                📧 hello@flowstateautomation.com | 🌍 Serving clients globally from Nigeria
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FlowState Automation. Transforming accounting firms worldwide through smart automation.</p>
+            <p>🇳🇬 Proudly based in Lagos, Nigeria | Serving global clients 24/7</p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateROI() {
+            // Get form values
+            const employees = parseInt(document.getElementById('employees').value);
+            const hoursPerWeek = parseInt(document.getElementById('hours').value);
+            const hourlyRate = parseInt(document.getElementById('hourlyRate').value);
+            const automationLevel = parseInt(document.getElementById('automationLevel').value) / 100;
+            
+            // Calculate current costs
+            const totalWeeklyHours = employees * hoursPerWeek;
+            const currentWeeklyCost = totalWeeklyHours * hourlyRate;
+            
+            // Calculate savings
+            const hoursSavedWeekly = totalWeeklyHours * automationLevel;
+            const weeklySavings = hoursSavedWeekly * hourlyRate;
+            const monthlySavings = weeklySavings * 4.33; // Average weeks per month
+            const annualSavings = weeklySavings * 52;
+            
+            // Calculate ROI (assuming $3,500 investment)
+            const investment = 3500;
+            const roiPercent = ((annualSavings - investment) / investment) * 100;
+            
+            // Display results
+            document.getElementById('weeklySavings').textContent = '$' + weeklySavings.toLocaleString();
+            document.getElementById('monthlySavings').textContent = '$' + monthlySavings.toLocaleString();
+            document.getElementById('annualSavings').textContent = '$' + annualSavings.toLocaleString();
+            document.getElementById('hoursSaved').textContent = hoursSavedWeekly.toFixed(1);
+            document.getElementById('roi').textContent = roiPercent.toFixed(0) + '%';
+            
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Auto-calculate when form values change
+        document.addEventListener('DOMContentLoaded', function() {
+            const formInputs = document.querySelectorAll('#employees, #hours, #hourlyRate, #automationLevel');
+            formInputs.forEach(input => {
+                input.addEventListener('change', calculateROI);
+            });
+            
+            // Calculate initial values
+            calculateROI();
+        });
+    </script>
+</body>
+</html>
